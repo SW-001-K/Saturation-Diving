@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://bv5mktfe3djhr"]
 
 [ext_resource type="Script" uid="uid://bxo5msivlrsj2" path="res://scene/thoughts.gd" id="1_3pu3b"]
+[ext_resource type="FontFile" uid="uid://d2arey5smrcx3" path="res://assets/Font/VCR_OSD_MONO_1.001.ttf" id="2_2585h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pttil"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xigk5"]
+size = Vector2(389, 69)
 
 [node name="Thoughts" type="Control" unique_id=1171408693]
 layout_mode = 3
@@ -16,20 +23,34 @@ script = ExtResource("1_3pu3b")
 [node name="Panel" type="Panel" parent="." unique_id=617981735]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.99000007
+anchor_right = 1.3840001
 anchor_bottom = 1.0
-offset_right = 1.9999847
+offset_right = 0.1257019
+offset_bottom = 0.13600159
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_pttil")
 
 [node name="Label" type="Label" parent="Panel" unique_id=1269683602]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
+offset_left = 7.0
 offset_top = 9.0
-offset_right = -2.0
+offset_right = -7.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2585h")
+theme_override_font_sizes/font_size = 24
 text = "THOUGHT NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D" type="Node2D" parent="." unique_id=564703378]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=1317111628]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D" unique_id=569697995]
+position = Vector2(194.5, 34.5)
+shape = SubResource("RectangleShape2D_xigk5")

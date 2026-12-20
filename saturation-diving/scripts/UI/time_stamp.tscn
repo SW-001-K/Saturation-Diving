@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bu1154d1r6mt8"]
 
+[ext_resource type="Script" uid="uid://xakuwt35j1tm" path="res://scripts/UI/time_stamp.gd" id="1_76xyp"]
 [ext_resource type="FontFile" uid="uid://d2arey5smrcx3" path="res://assets/Font/VCR_OSD_MONO_1.001.ttf" id="1_mo16f"]
 
 [node name="TimeStamp" type="Control" unique_id=900060155]
@@ -9,20 +10,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_76xyp")
 
-[node name="Label" type="Label" parent="." unique_id=90025853]
+[node name="Time" type="Label" parent="." unique_id=90025853]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.693
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 188.43994
+offset_left = 154.43994
 offset_top = 831.0
-offset_right = -158.0
+offset_right = -50.0
 offset_bottom = -166.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_mo16f")
 theme_override_font_sizes/font_size = 44
 text = "PM 04:11:30
-Nov. 12 2026"
+"
+
+[node name="Date" type="Label" parent="Time" unique_id=1928349671]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.003
+anchor_right = 0.984
+anchor_bottom = 0.9760001
+offset_left = -2.154951
+offset_top = 49.0
+offset_right = -0.102386475
+offset_bottom = 48.991997
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_mo16f")
+theme_override_font_sizes/font_size = 44
+text = "Nov. 12 2026"
+
+[node name="seconds" type="Timer" parent="." unique_id=1939160086]
+autostart = true
+
+[connection signal="timeout" from="seconds" to="." method="Passing_Of_Time"]

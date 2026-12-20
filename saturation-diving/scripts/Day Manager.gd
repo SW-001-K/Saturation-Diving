@@ -2,9 +2,10 @@ extends Node
 var Day
 
 #This is the Day Manager, It manages Days 
-
-func _ready() -> void:
+func _init() -> void:
 	Global.dayEnded = false
+	
+func _ready() -> void:
 	Global.dayEnd.connect(Manager)
 
 func Manager(action):
@@ -39,8 +40,9 @@ func New_Day():
 	
 func End_Day():
 	get_tree().change_scene_to_file("res://scene/Habitat.tscn")
-	print("I have ended the day")
 	Global.dayEnded = true
+	print("I have ended the day")
+
 	
 	#Global.dayEnded = true
 	#

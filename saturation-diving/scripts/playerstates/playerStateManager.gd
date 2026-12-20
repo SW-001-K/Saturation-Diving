@@ -38,10 +38,13 @@ func receiveSignal(signalName):
 		getNodeNames("jump").Change_State("fall")
 		
 	elif currentState == getNodeNames("fall"):
+		
+		#I blocked off the transition to swim
+		
 		if signalName == "jump":
 			getNodeNames("fall").Change_State("swim")
 		
-		elif diver.is_on_floor():
+		if diver.is_on_floor():
 			getNodeNames("fall").Change_State("hover")
 		
 	elif signalName == "null" && currentState == getNodeNames("moving"):

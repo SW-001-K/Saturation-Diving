@@ -2,7 +2,7 @@ extends Interactable
 
 
 @onready var BGM = $jazzBGM
-var audioPlaying : bool = false 
+var audioPlaying : bool = false
 
 
 func interact(body):

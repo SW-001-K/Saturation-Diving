@@ -19,6 +19,7 @@ func discovered(objectName) -> void:
 	#print(content.title)
 	if objectName == content.ID:
 		content.discovered = true
+		Global.notification.emit()
 		self.show()
 		
 	
@@ -34,6 +35,9 @@ func _process(delta: float) -> void:
 		elif Input.is_action_just_released("mouse_left"):
 			dragging = false
 			hovering = false
+	
+	if content.discovered == true:
+		show()
 		
 
 func hover():

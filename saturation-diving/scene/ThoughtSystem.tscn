@@ -40,6 +40,7 @@ offset_left = -178.56
 offset_top = 5.6959953
 offset_right = -178.44006
 offset_bottom = 6.263977
+mouse_filter = 0
 script = ExtResource("1_ney35")
 
 [node name="Thoughts3" parent="Container" unique_id=1171408693 instance=ExtResource("2_helmb")]

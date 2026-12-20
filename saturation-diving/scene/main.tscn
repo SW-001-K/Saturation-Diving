@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://u66n2imbnyl" path="res://scene/interactionDebug.tscn" id="6_4j5ol"]
 [ext_resource type="PackedScene" uid="uid://b0g0ern44x710" path="res://scene/OxygenBar.tscn" id="7_p1hux"]
 [ext_resource type="PackedScene" uid="uid://xyjj4swdj4q3" path="res://assets/3D/testship.blend" id="8_of57s"]
-[ext_resource type="PackedScene" uid="uid://cde0nloinb3ys" path="res://assets/3D/testship1.blend" id="8_tqoya"]
 [ext_resource type="Script" uid="uid://bagb8utty5kqb" path="res://scripts/interactions/bell.gd" id="9_b5f6u"]
 [ext_resource type="PackedScene" uid="uid://b0fdgf5nd6csp" path="res://src/voxelization_target.tscn" id="9_jcbur"]
+[ext_resource type="PackedScene" uid="uid://ckjjy5308t0y6" path="res://assets/3D/Ship.glb" id="9_p8adh"]
 [ext_resource type="PackedScene" uid="uid://2ctrjpsypxb7" path="res://scene/ThoughtSystem.tscn" id="11_k65ib"]
 [ext_resource type="PackedScene" uid="uid://dtd34rcxtu4d8" path="res://scene/DayDebugger.tscn" id="11_wscrc"]
 [ext_resource type="Script" uid="uid://cfq0pn2q6yi1s" path="res://scripts/Day Manager.gd" id="12_mswub"]
@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://bu1154d1r6mt8" path="res://scripts/UI/time_stamp.tscn" id="21_fdqew"]
 [ext_resource type="PackedScene" uid="uid://bcum5r088rlub" path="res://scene/DivingBell.tscn" id="22_0d4pv"]
 [ext_resource type="PackedScene" uid="uid://b5lpcyr030fkw" path="res://scene/Particles.tscn" id="23_gtqqq"]
+[ext_resource type="PackedScene" uid="uid://c67v23hs16hsk" path="res://notification.tscn" id="24_gn2wi"]
+[ext_resource type="AudioStream" uid="uid://bgriqsx2pgu3m" path="res://assets/SFX_BGM/SFX/Environment/ambience.mp3" id="25_p8adh"]
 
 [sub_resource type="Environment" id="Environment_83xmj"]
 ssao_enabled = true
@@ -36,9 +38,6 @@ volumetric_fog_emission = Color(0.09620481, 0.09620472, 0.09620469, 1)
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ff24q"]
 
 [sub_resource type="Compositor" id="Compositor_ps1l2"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ld21q"]
-size = Vector3(60, 30, 20)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_b5f6u"]
 
@@ -77,6 +76,9 @@ point_count = 6
 [node name="Node3D" type="Node3D" unique_id=1597984316]
 script = ExtResource("1_0ha60")
 
+[node name="Oxygen Bar" parent="." unique_id=901570163 instance=ExtResource("7_p1hux")]
+mouse_filter = 2
+
 [node name="TimeStamp" parent="." unique_id=900060155 instance=ExtResource("21_fdqew")]
 mouse_filter = 2
 
@@ -96,7 +98,8 @@ light_angular_distance = 3.65
 shadow_enabled = true
 
 [node name="Diver" parent="." unique_id=2127073738 groups=["player"] instance=ExtResource("2_v0l8b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0094805, 47.12206)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5075455, 2.3594847, 91.7702)
+wall_min_slide_angle = 0.7853982
 
 [node name="object" parent="." unique_id=227016478 instance=ExtResource("3_wp4xf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.006567, 0.48730755, 41.16541)
@@ -107,26 +110,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1537933, 0.48730755, 33.347
 objectName = "Log2"
 
 [node name="Interaction Panel" parent="." unique_id=978939956 instance=ExtResource("4_brvut")]
+visible = false
 mouse_filter = 2
 
 [node name="Debugger" parent="." unique_id=802342564 instance=ExtResource("6_4j5ol")]
-
-[node name="Oxygen Bar" parent="." unique_id=901570163 instance=ExtResource("7_p1hux")]
-mouse_filter = 2
+visible = false
 
 [node name="Ship" type="StaticBody3D" parent="." unique_id=1848549469]
 transform = Transform3D(0.9094634, -0.12236495, -0.39737016, 0.02873654, 0.9719266, -0.23352262, 0.41478956, 0.20096128, 0.8874482, -25.471283, -2.8493009, -9.03397)
 collision_mask = 15
 
-[node name="testship1" parent="Ship" unique_id=1554064528 instance=ExtResource("8_tqoya")]
-transform = Transform3D(1, -1.4901161e-08, 5.9604645e-08, 0, 1, -2.9802322e-08, 0, -2.9802322e-08, 1, 0.0034885406, -0.0011223555, -0.0013694763)
+[node name="Ship2" parent="Ship" unique_id=1125258324 instance=ExtResource("9_p8adh")]
+transform = Transform3D(0.9094635, 0.028736498, 0.41478962, -0.12236501, 0.9719267, 0.20096123, -0.39737, -0.23352262, 0.887448, 14.206918, 1.0542113, 21.404047)
 
 [node name="testship" parent="Ship" unique_id=1651746157 instance=ExtResource("8_of57s")]
 visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ship" unique_id=1274405171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.942467, 0, 0)
-shape = SubResource("BoxShape3D_ld21q")
 
 [node name="VoxelizationTarget" parent="Ship" unique_id=497565416 instance=ExtResource("9_jcbur")]
 
@@ -149,7 +147,8 @@ shape = SubResource("ConvexPolygonShape3D_b5f6u")
 
 [node name="Thought System" parent="." unique_id=739819719 instance=ExtResource("11_k65ib")]
 
-[node name="Control2" parent="." unique_id=1199897568 instance=ExtResource("11_wscrc")]
+[node name="Day Debug" parent="." unique_id=1199897568 instance=ExtResource("11_wscrc")]
+visible = false
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
 script = ExtResource("12_mswub")
@@ -173,7 +172,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.179195, 19.016792, 0)
 curve = SubResource("Curve3D_hybxs")
 
 [node name="PathB" type="PathFollow3D" parent="Patrol B" unique_id=963909059]
-transform = Transform3D(-0.9951004, -0.0039001943, -0.09877728, 4.656605e-10, 0.9991925, -0.03945502, 0.09885423, -0.03926069, -0.9943257, -1.2772515, 0.47545436, 9.96851)
+transform = Transform3D(-0.9951004, -0.003900182, -0.09877728, 4.656605e-10, 0.9991893, -0.03945502, 0.09885423, -0.039260566, -0.9943257, -1.2772515, 0.47545436, 9.96851)
 progress = 11.598267
 script = ExtResource("13_hybxs")
 pathName = "PathB"
@@ -223,3 +222,9 @@ near = 1.436
 
 [node name="Node3D" parent="Camera3D" unique_id=940384163 instance=ExtResource("23_gtqqq")]
 transform = Transform3D(1.0000004, 0, 0, 3.7252903e-09, 1.0000004, 2.2351742e-08, 0, -2.2351742e-08, 1, 0.4955597, -0.09211111, -0.9227295)
+
+[node name="Notification" parent="." unique_id=2084554001 instance=ExtResource("24_gn2wi")]
+
+[node name="ambiance" type="AudioStreamPlayer" parent="." unique_id=1842448507]
+stream = ExtResource("25_p8adh")
+autoplay = true

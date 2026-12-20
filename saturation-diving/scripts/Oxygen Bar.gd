@@ -11,7 +11,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(delta: float) -> void:
-	value -= 0.01
+	#dont forget to change step value too
+	value -= 0.001
 	
 	if oxygen == 0:
 		print("goodbye")

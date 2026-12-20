@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://cfq0pn2q6yi1s" path="res://scripts/Day Manager.gd" id="7_65shy"]
 [ext_resource type="PackedScene" uid="uid://dsi0xhk2o8icj" path="res://assets/3D/industrial_lamp_omp_300.glb" id="7_imvtb"]
 [ext_resource type="PackedScene" uid="uid://d1dk61gumgkfl" path="res://scene/living_quarter_habitat.tscn" id="8_imvtb"]
+[ext_resource type="PackedScene" uid="uid://c67v23hs16hsk" path="res://notification.tscn" id="9_umn25"]
+[ext_resource type="PackedScene" uid="uid://2ctrjpsypxb7" path="res://scene/ThoughtSystem.tscn" id="10_ftq6l"]
 
 [sub_resource type="Environment" id="Environment_65shy"]
 ssao_enabled = true
@@ -40,7 +42,7 @@ compositor = SubResource("Compositor_umn25")
 [node name="CameraShader" parent="." unique_id=1195498313 instance=ExtResource("1_v5sou")]
 
 [node name="Diver" parent="." unique_id=2127073738 instance=ExtResource("1_33own")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5496458, 0.40511048)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.598114, 2.2587504)
 
 [node name="AreaLight3D" parent="Diver/Camera3D" parent_id_path=PackedInt32Array(2127073738, 1859835930) index="0" unique_id=153991774]
 light_color = Color(0.9637365, 0.8589255, 0.6964204, 1)
@@ -61,7 +63,8 @@ light_volumetric_fog_energy = 1.12
 light_size = 2.79
 spot_range = 8.19
 
-[node name="Control" parent="." unique_id=1199897568 instance=ExtResource("6_v5sou")]
+[node name="Day Manager" parent="." unique_id=1199897568 instance=ExtResource("6_v5sou")]
+visible = false
 mouse_filter = 2
 script = ExtResource("7_65shy")
 
@@ -70,8 +73,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63634205, -3.6033196, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LivingQuarterHabitat" unique_id=622953552]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LivingQuarterHabitat/StaticBody3D" unique_id=802347570]
+[node name="Floor" type="CollisionShape3D" parent="LivingQuarterHabitat/StaticBody3D" unique_id=802347570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7056384, 2.7738867, -3.9086177)
+shape = SubResource("BoxShape3D_xigk5")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="LivingQuarterHabitat" unique_id=268664045]
+transform = Transform3D(-4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0, 1, 0.19058943, 2.4351587, 0)
+
+[node name="Wall R" type="CollisionShape3D" parent="LivingQuarterHabitat/StaticBody3D2" unique_id=1563041713]
+transform = Transform3D(1, -7.450581e-09, 0, 7.450581e-09, 1, 0, 0, 0, 1, -3.0490248, 2.982855, -3.9086177)
+shape = SubResource("BoxShape3D_xigk5")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="LivingQuarterHabitat" unique_id=1268316166]
+transform = Transform3D(-4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0, 1, -7.096376, 2.4351587, 0)
+
+[node name="Wall L" type="CollisionShape3D" parent="LivingQuarterHabitat/StaticBody3D3" unique_id=49452860]
+transform = Transform3D(1, -7.450581e-09, 0, 7.450581e-09, 1, 0, 0, 0, 1, -3.0490248, 2.982855, -3.9086177)
+shape = SubResource("BoxShape3D_xigk5")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="LivingQuarterHabitat" unique_id=304478071]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.99999994, -0.9999999, -4.3711385e-08, 0, 4.3711385e-08, -0.99999994, -4.3711385e-08, 3.5835686, 2.4351587, 6.4040027)
+
+[node name="Wall Front" type="CollisionShape3D" parent="LivingQuarterHabitat/StaticBody3D4" unique_id=1493748648]
+transform = Transform3D(1, -7.450673e-09, 8.4703295e-21, 7.450922e-09, 0.9999943, -4.3343107e-13, 4.8704394e-21, 4.3343107e-13, 0.9999943, -3.0490246, 2.9828548, -3.9086175)
+shape = SubResource("BoxShape3D_xigk5")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="LivingQuarterHabitat" unique_id=2063363139]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.99999994, -0.9999999, -4.3711385e-08, 0, 4.3711385e-08, -0.99999994, -4.3711385e-08, 3.5835686, 2.4351587, -6.8354216)
+
+[node name="Wall Back" type="CollisionShape3D" parent="LivingQuarterHabitat/StaticBody3D5" unique_id=735188897]
+transform = Transform3D(1, -7.450673e-09, 8.893846e-21, 7.450932e-09, 0.9999941, -4.440892e-13, 4.9763186e-21, 4.440892e-13, 0.9999941, -3.0490236, 2.556323, -3.9086175)
 shape = SubResource("BoxShape3D_xigk5")
 
 [node name="Lamp" parent="." unique_id=893201531 instance=ExtResource("7_imvtb")]
@@ -109,5 +140,9 @@ omni_range = 594.758
 [node name="saxBGM" type="AudioStreamPlayer" parent="." unique_id=352448860]
 stream = SubResource("AudioStreamMP3_65shy")
 volume_db = -6.0
+
+[node name="Notification" parent="." unique_id=2084554001 instance=ExtResource("9_umn25")]
+
+[node name="Thought System" parent="." unique_id=739819719 instance=ExtResource("10_ftq6l")]
 
 [editable path="Diver"]

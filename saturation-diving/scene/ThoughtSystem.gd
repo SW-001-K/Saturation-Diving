@@ -2,6 +2,7 @@ extends Control
 var hiddenMenu: bool = true
 
 func _ready() -> void:
+	
 	self.hide()
 	pass
 	

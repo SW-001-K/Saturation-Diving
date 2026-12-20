@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 
 func playButton():
 	playClickSound()
-	await get_tree().create_timer(1.1).timeout 
+	await get_tree().create_timer(0.5).timeout 
 	BGM.stop()
 	get_tree().change_scene_to_file("res://scene/opening_cutscene.tscn")
 	pass

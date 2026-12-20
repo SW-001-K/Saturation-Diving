@@ -32,3 +32,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Day: 1"
 script = ExtResource("2_v3gp0")
+
+[node name="dayEnded" type="Label" parent="Panel/VBoxContainer" unique_id=18379826]
+layout_mode = 2

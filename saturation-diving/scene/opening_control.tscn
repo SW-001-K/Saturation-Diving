@@ -32,24 +32,36 @@ offset_bottom = 7.7719727
 theme_override_styles/panel = SubResource("StyleBoxFlat_ps1l2")
 script = ExtResource("1_kcpny")
 
-[node name="Label" type="Label" parent="Panel" unique_id=105600162]
+[node name="text" type="Label" parent="Panel" unique_id=105600162]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 302.0
-offset_top = 138.0
+offset_top = 58.0
 offset_right = -296.0
-offset_bottom = -207.0
+offset_bottom = -59.224
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0.80084443, 0.14047828, 1)
 theme_override_fonts/font = ExtResource("2_d417a")
 theme_override_font_sizes/font_size = 32
-text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+text = "The world has never been fair. Over the years, the rich get richer, the poor get poorer.Everything had a price. Education, healthcare, housing,Even the right to live comfortably has become a privilege for those who can afford it.  Work until you are exhausted, pay what you owe, and hope there’s enough left to make it through another month.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"
-autowrap_mode = 1
+You are one of those people.
+
+You weren’t particularly ambitious about anything, not anymore. Somewhere along the way, the idea of building a better future sounds less important than simply making it to the next one. It feels like no matter how hard you work, there will always be another bill to pay.So when a reputable company suddenly offered you an unusually large sum of money,You didn’t hesitate.
+
+The task sounds simple enough.Retrieve the black box from the company’s sunken ship within seven days.
+
+And do not open the box.
+
+Normally, you might probably think twice before accepting such a shady offer.But with this amount of money? It might change your life for good. Besides, it's not like people like you have the luxury of turning down moneyAnd so, you accepted the contract.You just have to retrieve the box and come back alive.
+
+What could possibly go wrong?
+
+"
+autowrap_mode = 2
 
 [node name="Label2" type="Label" parent="Panel" unique_id=48002093]
 layout_mode = 0
@@ -66,10 +78,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1470.0
-offset_top = 900.0
-offset_right = -320.0
-offset_bottom = -145.224
+offset_left = 1474.0
+offset_top = 982.0
+offset_right = -316.0
+offset_bottom = -63.224
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0.8, 0.14117648, 1)
@@ -102,10 +114,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1476.0
-offset_top = 898.0
-offset_right = -313.0
-offset_bottom = -138.224
+offset_left = 1480.0
+offset_top = 980.0
+offset_right = -309.0
+offset_bottom = -56.224
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 23

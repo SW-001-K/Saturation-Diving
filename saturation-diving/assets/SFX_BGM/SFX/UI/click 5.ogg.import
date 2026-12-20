@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfw8sqbxi4gvx"
+path="res://.godot/imported/click 5.ogg-e91639430e79b7c61b930ef94e5907d8.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/SFX_BGM/SFX/UI/click 5.ogg"
+dest_files=["res://.godot/imported/click 5.ogg-e91639430e79b7c61b930ef94e5907d8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

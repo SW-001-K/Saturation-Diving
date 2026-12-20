@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://b0g0ern44x710"]
 
+[ext_resource type="FontFile" uid="uid://d2arey5smrcx3" path="res://assets/Font/VCR_OSD_MONO_1.001.ttf" id="1_nvqpy"]
 [ext_resource type="Script" uid="uid://b2puearx6p4oi" path="res://scripts/Oxygen Bar.gd" id="1_us4vd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eok03"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tmg83"]
+bg_color = Color(1, 1, 1, 1)
 
 [node name="Oxygen Bar" type="Control" unique_id=901570163]
 layout_mode = 3
@@ -11,10 +18,20 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=2128655233]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 603.0
-offset_right = 614.0
-offset_bottom = 630.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1486.0
+offset_top = 955.0
+offset_right = -131.0
+offset_bottom = -117.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_nvqpy")
+theme_override_font_sizes/font_size = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_eok03")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tmg83")
+step = 0.001
 value = 0.5
 script = ExtResource("1_us4vd")

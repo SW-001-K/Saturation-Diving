@@ -20,6 +20,8 @@ var notifQueue = ["empty"]
 func _ready() -> void:
 	sendNotif.pressed.connect(Send_Notifications)
 	newThoughts.connect(Create_Notification)
+	updatedThoughts.connect(Create_Notification)
+	Global.notification.connect(Create_Notification)
 	pass # Replace with function body.
 
 
@@ -32,7 +34,7 @@ func _process(delta: float) -> void:
 
 #Notifications should be its own class 
 func Create_Notification():
-	var string = "hello" + str(i)
+	var string = "New thought! press [tab]"
 	notifQueue.push_front(string)
 	i = i + 1
 	print (notifQueue)
